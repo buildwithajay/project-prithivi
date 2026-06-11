@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /inquiries/{inquiryId} {
+      allow create: if isValidInquiry(request.resource.data);
+      allow read, update, delete: if false;
+    }
+  }
+}
+
+function isValidInquiry(data) {
+  return data.keys().hasAll(['fullName', 'email', 'phone', 'inquiryType', 'message', 'consent', 'status'])
+    && data.fullName is string
+    && data.fullName.size() > 0
+    && data.fullName.size() <= 100
+    && data.email is string
+    && data.email.matches('.*@.*\\..*')
+    && data.phone is string
+    && data.phone.size() >= 7
+    && data.phone.size() <= 20
+    && data.inquiryType is string
+    && data.inquiryType.size() > 0
+    && data.message is string
+    && data.message.size() > 0
+    && data.message.size() <= 2000
+    && data.consent == true
+    && data.status == 'new';
+}
