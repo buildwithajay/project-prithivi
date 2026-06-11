@@ -1,4 +1,5 @@
 import Hero from '../components/ui/Hero'
+import heroImage from '../assets/hero.jpg'
 import SectionHeading from '../components/ui/SectionHeading'
 import StatCard from '../components/ui/StatCard'
 import Button from '../components/ui/Button'
@@ -12,6 +13,8 @@ export default function Home() {
         subtitle={heroContent.subtitle}
         primaryCta={{ to: '/sectors', label: 'Explore Our Sectors' }}
         secondaryCta={{ to: '/contact', label: 'Contact Us' }}
+        image={heroImage}
+        imageAlt="Building project"
       />
 
       <section className="bg-white py-16 sm:py-20">

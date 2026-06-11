@@ -3,7 +3,7 @@ export const sectors = [
     id: 'stock-market',
     title: 'Stock Market',
     description:
-      'Short- and long-term investment in Nepal’s capital market, including listed shares of strong banks, financial institutions, insurance companies, and hydropower projects based on technical and fundamental analysis.',
+      'Short and long-term investment in Nepal’s capital market, including listed shares of strong banks, financial institutions, insurance companies, and hydropower projects based on technical and fundamental analysis.',
     icon: 'chart',
   },
   {
